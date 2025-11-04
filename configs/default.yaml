@@ -1,0 +1,46 @@
+experiment:
+  name: uncond_diff_img_gen
+  seed: 42
+  log_dir: logs
+
+data:
+  root: data/pytorch-challange-flower-dataset
+  train: dataset/train
+  valid: dataset/valid
+  test: dataset/test
+  
+  img_reshape: [64, 64, 3]
+  norm:
+    mean: [0.4353, 0.3773, 0.2869]
+    std: [0.2526, 0.1980, 0.2042]
+  
+  batch_size: 512
+  num_workers: 2
+
+model:
+  diff_schedule: offset_cosine_diffusion_schedule
+  noise_embedding:
+    freq: [1.0, 1000.0]
+    d_modal: 32
+  unet:
+    downs:
+      block_depths: [2, 2, 2]
+      num_features: [32, 64, 96]
+    flats: [128, 128]
+    ups:
+      block_depths: [2, 2, 2]
+      num_features: [96, 64, 32]
+
+optim:
+  lr: 1e-3
+  w_decay: 1e-4 
+
+trainer:
+  max_epochs: 50
+  gpus: all
+  precision: 32
+  ckpt_path: checkpoints
+
+predictor:
+  num_images: 2
+  diffusion_steps: 20

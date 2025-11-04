@@ -10,6 +10,8 @@ dependencies = [
     "lightning>=2.5.5",
     "matplotlib>=3.10.7",
     "numpy<2",
+    "omegaconf>=2.3.0",
+    "tensorboard>=2.20.0",
     "torch==2.4",
     "torchvision==0.19",
 ]
