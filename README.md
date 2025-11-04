@@ -13,18 +13,34 @@ Then install dependencies:
 ```
 uv sync
 ```
+(Optional) Download 102 Category Flower Dataset dataset:
+```
+uv run util\download-oxford-102-flower-dataset.py
+```
 
-## Run
-* Download dataset by running `util\download-oxford-102-flower-dataset.py`.
+## Notebook
+Note: The implementatio is tested on `CUDA-12.4` on `Windows 11`.
 * Open `main.ipynb`, this contains all the code for dataloader, noising schedules, embedding, network, training, and image generation.
 * I suggest that you explore and execute cell by cell to both understand and seeing it all in action.
 
+## Run
 Note: The implementatio is tested on `CUDA-12.4` on `Windows 11`.
+This trains it on all available GPUs using `lightning`.
+```
+uv run ddpm.py # it takes default configuration from configs\default.yaml
+```
+Or
+```
+uv run ddpm.py --config <customized configs\default.yaml> --overrides <e.g. optim.lr=1e-5>
+```
+
+(Optional) Use Tensorboard to see training logs.
+```
+tensorboard --logdir=lightning_logs
+```
+
 
 ## To-Do
-* Add `config.yaml` and `OmegaConf` to make it configurable.
-* Use `Lightning` to make it scalable.
-* Make it usable by: `uv run ddpm.py <data args, model args, training/inference args>`
 ### Pre-Trained Inference
 ### Custom Training
 
